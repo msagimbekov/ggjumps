@@ -961,7 +961,7 @@ func _on_skin_change() -> void:
 			l.pickup.queue_redraw()
 
 
-## Out of lives: watch an ad for one more life, or start over. From island NO_AD_FROM on there
+## Out of lives: watch an ad for a full set of lives, or start over. From island NO_AD_FROM on there
 ## is no ad: the last stretch is the player's own.
 func _show_game_over() -> void:
 	var g := GameOver.new(best + 1, TOTAL_JUMPS + 1, best + 1 < NO_AD_FROM)
@@ -970,9 +970,9 @@ func _show_game_over() -> void:
 	_modals.add_child(g)
 
 
-## A rewarded ad (AdMob on phones, a 2 s stand-in on desktop); when it has played, one more life
-## and the run carries on from the island it stopped on. With no ad to show (no network, no
-## fill) the life is given anyway: a missing ad never blocks the game. Closed early: back to
+## A rewarded ad (AdMob on phones, a 2 s stand-in on desktop); when it has played, the lives are
+## back to START_LIVES and the run carries on from the island it stopped on. With no ad to show
+## (no network, no fill) the lives are given anyway: a missing ad never blocks the game. Closed early: back to
 ## the game over window. The game is silent while the ad plays.
 func _show_ad() -> void:
 	AudioServer.set_bus_mute(0, true)
@@ -991,7 +991,7 @@ func _show_ad() -> void:
 
 func _ad_watched() -> void:
 	AudioServer.set_bus_mute(0, false)
-	lives += 1
+	lives = START_LIVES
 	_respawn()
 
 

@@ -1,6 +1,6 @@
 extends "res://scripts/ui/modal.gd"
-## Out of lives: how far the run got, and a choice between watching an ad for one more life
-## (carry on from the same island) and starting over. Without `offer_ad` (the last islands)
+## Out of lives: how far the run got, and a choice between watching an ad for a full set of
+## lives (carry on from the same island) and starting over. Without `offer_ad` (the last islands)
 ## only starting over, with a word on why.
 
 signal watch_ad
@@ -19,7 +19,7 @@ func _init(islands: int, total: int, offer_ad := true) -> void:
 	content.add_child(score)
 	if offer_ad:
 		var ad := Button.new()
-		ad.text = "Watch an ad for +1 life"
+		ad.text = "Watch an ad for +3 lives"
 		ad.pressed.connect(func():
 			watch_ad.emit()
 			queue_free())
